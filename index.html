@@ -22,7 +22,23 @@
 </head>
 <body>
 
-<header class="hero">
+<nav class="topnav" id="topnav" aria-label="Sections">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="#top"><span class="wm-a">Active</span>MoMa</a>
+    <div class="topnav-links" id="topnav-links">
+      <a class="chapter" href="#overview" data-chapter="overview"><span class="num">01</span><span class="label">Overview</span></a>
+      <a class="chapter" href="#abstract" data-chapter="abstract"><span class="num">02</span><span class="label">Abstract</span></a>
+      <a class="chapter" href="#active-recovery" data-chapter="method"><span class="num">03</span><span class="label">Method</span></a>
+      <a class="chapter" href="#results" data-chapter="results"><span class="num">04</span><span class="label">Results</span></a>
+      <a class="chapter" href="#real-robot" data-chapter="real-robot"><span class="num">05</span><span class="label">Real Robot</span></a>
+    </div>
+    <button class="topnav-toggle" type="button" aria-controls="topnav-links" aria-expanded="false" aria-label="Sections menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="static/images/poster_hero.jpg" aria-hidden="true">
     <source src="static/videos/hero.mp4" type="video/mp4">
   </video>
@@ -76,6 +92,28 @@
       </a>
     </nav>
   </div>
+  <div class="hero-log">
+    <p class="hero-log-head"><span class="live" aria-hidden="true"></span>ActiveMoMa on the real robot · 10×</p>
+    <!-- The calls of the run in the clip and what the tools reported; data-t: when the clip shows the report (seconds). -->
+    <ol class="hero-log-list" aria-hidden="true">
+      <li data-t="0"><span class="n">01</span><span class="k">find</span><span class="r">yellow cube, 3.72 m</span></li>
+      <li data-t="2.75" class="bad"><span class="n">02</span><span class="k">approach</span><span class="r">beyond reach, 1.74 m</span></li>
+      <li data-t="2.95"><span class="n">03</span><span class="k">go_to</span><span class="r">base did not move</span></li>
+      <li data-t="3.15"><span class="n">04</span><span class="k">find</span><span class="r">yellow cube, 1.15 m</span></li>
+      <li data-t="4.86"><span class="n">05</span><span class="k">approach</span><span class="r">in reach, 0.70 m</span></li>
+      <li data-t="7.6" class="ok"><span class="n">06</span><span class="k">pick</span><span class="r">holding yellow cube</span></li>
+      <li data-t="9.99"><span class="n">07</span><span class="k">find</span><span class="r">blue plate, 1.03 m</span></li>
+      <li data-t="12.78"><span class="n">08</span><span class="k">approach</span><span class="r">in reach, 0.61 m</span></li>
+      <li data-t="15.4" class="ok"><span class="n">09</span><span class="k">place</span><span class="r">yellow cube on blue plate</span></li>
+      <li data-t="16.05"><span class="n">10</span><span class="k">find</span><span class="r">purple cube, 0.66 m</span></li>
+      <li data-t="17.81"><span class="n">11</span><span class="k">approach</span><span class="r">in reach, 0.65 m</span></li>
+      <li data-t="20.06" class="ok"><span class="n">12</span><span class="k">pick</span><span class="r">holding purple cube</span></li>
+      <li data-t="20.48"><span class="n">13</span><span class="k">find</span><span class="r">blue plate, 0.60 m</span></li>
+      <li data-t="20.9"><span class="n">14</span><span class="k">approach</span><span class="r">already in reach</span></li>
+      <li data-t="23.35" class="ok"><span class="n">15</span><span class="k">place</span><span class="r">purple cube on blue plate</span></li>
+      <li data-t="24" class="ok"><span class="n">16</span><span class="k">done</span><span class="r">both cubes on the blue plate</span></li>
+    </ol>
+  </div>
   <a class="scroll-cue" href="#overview" aria-label="Scroll to the overview">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
   </a>
@@ -83,7 +121,7 @@
 
 <main>
 
-  <section class="section" id="overview">
+  <section class="section" id="overview" data-chapter="overview">
     <div class="wrap">
       <p class="lead prose">ActiveMoMa is a vision-language agent for mobile manipulation, distilled from a frontier model into an
         8B student that runs on a single consumer GPU. After a failed skill, it retries where a retry can succeed and otherwise
@@ -101,7 +139,7 @@
     </div>
   </section>
 
-  <section class="section alt" id="video">
+  <section class="section alt" id="video" data-chapter="overview">
     <div class="wrap">
       <div class="head"><p class="eyebrow">Overview</p><h2>Video</h2></div>
       <div class="video-frame">
@@ -114,7 +152,7 @@
     </div>
   </section>
 
-  <section class="section" id="abstract">
+  <section class="section" id="abstract" data-chapter="abstract">
     <div class="wrap prose">
       <div class="head"><p class="eyebrow">Paper</p><h2>Abstract</h2></div>
       <p class="abstract">Vision-language agents for mobile manipulation are increasingly distilled from frontier models into compact
@@ -137,7 +175,7 @@
     </div>
   </section>
 
-  <section class="section alt" id="active-recovery">
+  <section class="section alt" id="active-recovery" data-chapter="method">
     <div class="wrap">
       <div class="prose">
         <div class="head"><p class="eyebrow">Problem</p><h2>Active recovery</h2></div>
@@ -161,7 +199,7 @@
     </div>
   </section>
 
-  <section class="section" id="method">
+  <section class="section" id="method" data-chapter="method">
     <div class="wrap">
       <div class="prose">
         <div class="head"><p class="eyebrow">Method</p><h2>Verified distillation</h2></div>
@@ -195,7 +233,7 @@
     </div>
   </section>
 
-  <section class="section alt" id="results">
+  <section class="section alt" id="results" data-chapter="results">
     <div class="wrap">
       <div class="prose">
         <div class="head"><p class="eyebrow">Simulation</p><h2>Results</h2></div>
@@ -261,7 +299,7 @@
     </div>
   </section>
 
-  <section class="section" id="real-robot">
+  <section class="section" id="real-robot" data-chapter="real-robot">
     <div class="wrap">
       <div class="prose">
         <div class="head"><p class="eyebrow">Real robot</p><h2>Transfer to a real robot</h2></div>
