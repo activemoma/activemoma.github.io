@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation</title>
+  <meta name="description" content="ActiveMoMa distills a vision-language agent for mobile manipulation whose recovery after a failed skill is supervised by executed outcomes: it retries where a retry can succeed and otherwise seeks another way to complete the task.">
+  <meta name="theme-color" content="#060A12">
+  <!-- TODO(url): replace https://activemoma.github.io/ below if the page is served from another address. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation">
+  <meta property="og:description" content="A distilled mobile manipulation agent that retries where a retry can succeed and otherwise seeks another way to complete the task, supervised by executed outcomes.">
+  <meta property="og:url" content="https://activemoma.github.io/">
+  <meta property="og:image" content="https://activemoma.github.io/static/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="static/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/inter-display-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="static/images/poster_hero.jpg" aria-hidden="true">
+    <source src="static/videos/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <h1 class="wordmark"><span class="wm-a">Active</span><span class="wm-b">MoMa</span></h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <p class="subtitle">Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation</p>
+
+    <!-- Authors, affiliations and notes as in the arXiv report (main.tex). -->
+    <p class="authors">
+      <span class="author">Lin Qian<sup>1,2</sup></span>
+      <span class="author">Yuehao Huang<sup>1,3</sup></span>
+      <span class="author">Xinhai Li<sup>1,†</sup></span>
+      <span class="author">Xiaotao Zhang<sup>1,4</sup></span>
+      <span class="author">Xuanrui Cui<sup>1,4</sup></span>
+      <span class="author">Hujun Yin<sup>2,*</sup></span>
+      <span class="author">Chenjia Bai<sup>1,5,*</sup></span>
+      <span class="author">Xuelong Li<sup>1,*</sup></span>
+    </p>
+    <p class="affiliations">
+      <span><sup>1</sup>Institute of Artificial Intelligence (TeleAI), China Telecom</span>
+      <span><sup>2</sup>The University of Manchester</span>
+      <span><sup>3</sup>Zhejiang University</span>
+      <span><sup>4</sup>Shanghai Jiao Tong University</span>
+      <span><sup>5</sup>Gamma Robotics</span>
+    </p>
+    <p class="contrib"><span><sup>†</sup>Project Lead</span><span><sup>*</sup>Corresponding Authors</span></p>
+    <div class="affils">
+      <span class="logo-chip">
+        <img src="static/images/logo_gamma_robotics.png" width="474" height="160" alt="Gamma Robotics logo">
+        <img src="static/images/logo_teleai.png" width="192" height="192" alt="TeleAI logo">
+      </span>
+    </div>
+
+    <!-- TODO(links): for each button that is ready, set href, add target="_blank" rel="noopener",
+         remove class="is-soon" and aria-disabled, and delete its <span class="soon">. -->
+    <nav class="links" aria-label="Project links">
+      <a class="btn is-soon" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span>Paper</span><span class="soon">soon</span>
+      </a>
+      <a class="btn is-soon" aria-disabled="true" title="Coming soon">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Code</span><span class="soon">soon</span>
+      </a>
+      <a class="btn is-soon" aria-disabled="true" title="Coming soon">
+        <span class="emoji" aria-hidden="true">🤗</span><span>Model</span><span class="soon">soon</span>
+      </a>
+      <a class="btn is-soon" aria-disabled="true" title="Coming soon">
+        <span class="emoji" aria-hidden="true">🤗</span><span>Data</span><span class="soon">soon</span>
+      </a>
+    </nav>
+  </div>
+  <a class="scroll-cue" href="#overview" aria-label="Scroll to the overview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  </a>
+</header>
+
+<main>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <p class="lead prose">ActiveMoMa is a vision-language agent for mobile manipulation, distilled from a frontier model into an
+        8B student that runs on a single consumer GPU. After a failed skill, it retries where a retry can succeed and otherwise
+        seeks another way to complete the task. It learns this <em>active recovery</em> from outcomes executed in simulation
+        rather than from the teacher’s untested answers, and transfers it to a real robot.</p>
+      <figure class="figure">
+        <a href="static/images/teaser.webp" target="_blank" rel="noopener"><img src="static/images/teaser.webp" width="2200" height="1006"
+          alt="Overview of ActiveMoMa: verified distillation from simulation failures, the agent's recovery loop, active recovery on the real robot, and five result panels."></a>
+        <figcaption><b>ActiveMoMa.</b> Executed candidates at saved simulation failures supervise active recovery: the distilled
+          student retries or replans from measured tool reports, and transfers to a real robot and new tasks. Bottom: recovery
+          decisions, wasted calls on the three hardest tasks, unseen-instance scores, median decision time, and time on the same
+          real-robot task; the timing task differs from the pictured cube task. W/o verif.: the student without verification.
+          Simulation views are rendered for display.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section alt" id="video">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Overview</p><h2>Video</h2></div>
+      <div class="video-frame">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="static/images/poster_overview.jpg">
+          <source src="static/videos/overview.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="note">The problem, verified distillation, results in simulation and runs on the real robot, narrated (4&nbsp;min).
+        Real-robot footage is sped up.</p>
+    </div>
+  </section>
+
+  <section class="section" id="abstract">
+    <div class="wrap prose">
+      <div class="head"><p class="eyebrow">Paper</p><h2>Abstract</h2></div>
+      <p class="abstract">Vision-language agents for mobile manipulation are increasingly distilled from frontier models into compact
+        students for local deployment, yet prevailing training treats the teacher’s reply to a failed skill as ground truth
+        rather than as an untested answer. Executing candidate retries from saved simulator states reveals two obstacles: most
+        failures of a distilled student admit no successful retry, and its teacher, which answers without execution,
+        distinguishes them only weakly, so imitation makes the student more persistent. Methods that retain only verified
+        corrections provide no label for failures the agent should abandon. We introduce ActiveMoMa, a framework that decouples
+        recovery proposal from verification. Its verified distillation executes candidates from the teacher, the student and a
+        parameter grid from saved states of the student’s own failures. The outcomes supervise the retry-or-replan decision, the
+        skill parameterization and the replan target, and the student learns <em>active recovery</em>: to retry where a retry
+        can succeed and otherwise to seek another way to complete the task. Trained solely in simulation on a different robot,
+        it transfers to a real robot and new tasks through a shared skill interface for perception, planning and physical
+        grasping whose tools report only measured outcomes. On BEHAVIOR-1K, ActiveMoMa replans at 54% of unrecoverable failures
+        and 13% of recoverable ones, whereas its teacher does so at 38% and 24%, and the same student without verification at
+        3% and 0%. On unseen instances of six household tasks it attains 72.4%, against 66.4% without verification and within
+        one point of its teacher. The 8B student decides over 8× faster than its teacher and wastes about 40% fewer calls after
+        failures than without verification. Executed outcomes thus supervise recovery more effectively than a stronger model’s
+        untested judgment.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="active-recovery">
+    <div class="wrap">
+      <div class="prose">
+        <div class="head"><p class="eyebrow">Problem</p><h2>Active recovery</h2></div>
+        <p>After a skill fails, the agent faces a <em>recovery decision</em>: it either <em>retries</em> the failed skill with
+          other parameters or <em>replans</em>, that is, leaves the target and completes the task in another way. We call
+          <em>active recovery</em> the behavior of retrying only where a retry can succeed and otherwise seeking such an
+          alternative.</p>
+        <p>Whether a retry can succeed is a property of the physical state, and it is revealed only by execution. We save the
+          simulator state at each failure of a distilled student and execute candidate retries from it: in 63% of these failure
+          states, none of the executed retries succeeds. The teacher, which answers without execution, replans in only 38% of
+          such unrecoverable states, and students trained on its answers do so in 3% to 16%.</p>
+      </div>
+      <figure class="figure">
+        <a href="static/images/fig_active_recovery.webp" target="_blank" rel="noopener"><img src="static/images/fig_active_recovery.webp"
+          width="2000" height="725" loading="lazy" alt="Two simulated episodes: a retry that succeeds after a missed placement, and a replan to another shoe after a failed pick; and a curve of failure states with no passing retry."></a>
+        <figcaption><b>Active recovery.</b> (a) Two episodes of ActiveMoMa on unseen instances (selected calls and tool reports;
+          rendered for display). Top: a placement misses the bin; the agent picks the can up and places it again from another
+          side, lower. Bottom: a sandal cannot be picked and seven more calls on it fail; the agent turns to a sneaker and
+          shelves it. (b) Failure states at which none of <i>k</i> executed retries passes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="wrap">
+      <div class="prose">
+        <div class="head"><p class="eyebrow">Method</p><h2>Verified distillation</h2></div>
+        <p>ActiveMoMa executes candidates from the teacher, the student and a parameter grid at saved failures of the student.
+          The outcomes supervise three parts of the reply: the <em>decision</em>, labeled with the best passing retry or, if
+          none passes, a replan; the <em>skill parameterization</em>, corrected where execution refutes the teacher’s; and the
+          <em>replan target</em>, chosen by executed task progress. On a real robot, where states cannot be restored, the
+          tools report measured outcomes in the training format, providing evidence of the same kind.</p>
+      </div>
+      <figure class="figure">
+        <a href="static/images/fig_overview.webp" target="_blank" rel="noopener"><img src="static/images/fig_overview.webp"
+          width="2000" height="619" loading="lazy" alt="How a recovery label is made without verification and with verified distillation, and how the student is trained in simulation and deployed on a real robot."></a>
+        <figcaption><b>Verified distillation and deployment.</b> Left: recovery labels follow either the teacher’s untested
+          answer or the outcomes of candidate retries executed from the same saved state. Right: training in simulation and
+          real-robot tools that measure outcomes before reporting them. The simulator view is rendered for display.</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Three designs</h3>
+        <p>Each design takes one part of a reply from executed outcomes. Verifying the decision raises the selectivity
+          <i>J</i> from 3 to 30 points; the verified parameterization raises the score on mousetraps from 32.9% to 56.3%; and
+          the verified target raises the score on Easter eggs from 30.8% to 45.6%.</p>
+      </div>
+      <figure class="figure">
+        <a href="static/images/fig_designs.webp" target="_blank" rel="noopener"><img src="static/images/fig_designs.webp"
+          width="2000" height="341" loading="lazy" alt="Three panels: the recovery decision, the skill parameterization and the replan target, each with what execution shows and what the design adds."></a>
+        <figcaption><b>The three designs of verified distillation.</b> Each takes one part of a reply from executed outcomes:
+          (a) the decision, the best retry that passes or, if none does, a replan; (b) the parameterization, here the release
+          that raises the score on mousetraps; (c) the target, here the replan that gains most for an egg that cannot reach a
+          tree. Bottom: what each design adds. Pictures: display renders.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section alt" id="results">
+    <div class="wrap">
+      <div class="prose">
+        <div class="head"><p class="eyebrow">Simulation</p><h2>Results</h2></div>
+        <p>On a decision test of failure states whose recoverability is known, ActiveMoMa replans at 54% of the unrecoverable
+          states and 13% of the recoverable ones, whereas its teacher does so at 38% and 24%, and the same student without
+          verification at 3% and 0%. On unseen instances of six BEHAVIOR-1K household tasks, it scores 72.4%, against 66.4%
+          without verification and within one point of its teacher, and it chooses each call in 1.65&nbsp;s on a single
+          RTX&nbsp;5090, over 8× faster than its teacher at 15.3&nbsp;s.</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Main results table (scrolls horizontally)">
+          <table class="results">
+            <thead>
+              <tr class="group">
+                <th rowspan="2" class="agent">Agent</th>
+                <th colspan="3" class="gs">Verified</th>
+                <th colspan="3" class="gs">Decision test</th>
+                <th colspan="2" class="gs">After failures</th>
+                <th colspan="8" class="gs">Score on unseen instances (%)</th>
+                <th rowspan="2" class="gs">Time<br>/ call</th>
+              </tr>
+              <tr>
+                <th class="gs">dec.</th><th>param.</th><th>tgt.</th>
+                <th class="gs">unrec.</th><th>rec.</th><th><i>J</i></th>
+                <th class="gs">ran out</th><th>wasted</th>
+                <th class="gs">Soda</th><th>Radio</th><th>Cans</th><th>Shoes</th><th>Eggs</th><th>Traps</th><th>Avg.</th><th>Hard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="teacher"><td class="agent">GPT-6 (teacher)</td><td class="gs"></td><td></td><td></td><td class="gs">38</td><td>24</td><td>14</td><td class="gs">4.5</td><td>6.4</td><td class="gs">100</td><td>100</td><td>93.3</td><td>53.0</td><td>53.3</td><td>40.8</td><td>73.4</td><td>49.1</td><td class="gs">15.3&nbsp;s</td></tr>
+              <tr class="sep"><td class="agent">Qwen3-VL-8B</td><td class="gs"></td><td></td><td></td><td class="gs">16</td><td>17</td><td>−1</td><td class="gs">73</td><td>15.6</td><td class="gs">100</td><td>95.0</td><td>70.0</td><td>10.5</td><td>24.4</td><td>5.8</td><td>51.0</td><td>13.6</td><td class="gs">0.92&nbsp;s</td></tr>
+              <tr><td class="agent" colspan="4">SFT (OWMM-Agent, AIDA-OWMM)</td><td class="gs">16</td><td>0</td><td>16</td><td class="gs">21</td><td>11.9</td><td class="gs">100</td><td>92.5</td><td>89.2</td><td>31.8</td><td>27.8</td><td>26.7</td><td>61.3</td><td>28.7</td><td class="gs">1.65&nbsp;s</td></tr>
+              <tr><td class="agent">DAgger</td><td class="gs"></td><td></td><td></td><td class="gs">10</td><td>0</td><td>10</td><td class="gs">13</td><td>12.5</td><td class="gs">100</td><td>92.5</td><td>93.3</td><td>35.5</td><td>34.4</td><td>31.2</td><td>64.5</td><td>33.7</td><td class="gs">1.65&nbsp;s</td></tr>
+              <tr class="sep"><td class="agent">Ours w/o verification</td><td class="gs x">✗</td><td class="x">✗</td><td class="x">✗</td><td class="gs">3</td><td>0</td><td>3</td><td class="gs">16</td><td>8.9</td><td class="gs">100</td><td class="best">100</td><td>88.3</td><td>39.0</td><td>34.2</td><td>36.7</td><td>66.4</td><td>36.6</td><td class="gs">1.65&nbsp;s</td></tr>
+              <tr><td class="agent sub">+ retry limit</td><td class="gs x">✗</td><td class="x">✗</td><td class="x">✗</td><td class="gs">–</td><td>–</td><td>–</td><td class="gs">3.3</td><td>7.4</td><td class="gs">100</td><td class="best">100</td><td>91.7</td><td class="best">44.8</td><td>27.5</td><td>33.8</td><td>66.3</td><td>35.3</td><td class="gs">1.65&nbsp;s</td></tr>
+              <tr><td class="agent">Verified retries only</td><td class="gs"></td><td></td><td></td><td class="gs">13</td><td>4</td><td>8</td><td class="gs">13</td><td>9.0</td><td class="gs">100</td><td class="best">100</td><td>94.2</td><td>42.8</td><td>30.8</td><td>36.2</td><td>67.3</td><td>36.6</td><td class="gs">1.65&nbsp;s</td></tr>
+              <tr><td class="agent">Ours, verified decision</td><td class="gs ck">✓</td><td class="x">✗</td><td class="x">✗</td><td class="gs">54</td><td>24</td><td>30</td><td class="gs">12</td><td>7.8</td><td class="gs">100</td><td>95.0</td><td class="best">95.8</td><td>44.5</td><td>37.8</td><td>32.9</td><td>67.7</td><td>38.4</td><td class="gs">1.65&nbsp;s</td></tr>
+              <tr><td class="agent sub">+ parameterization</td><td class="gs ck">✓</td><td class="ck">✓</td><td class="x">✗</td><td class="gs">49</td><td>24</td><td>25</td><td class="gs">9.6</td><td>7.1</td><td class="gs">100</td><td>97.5</td><td>93.3</td><td>40.3</td><td>30.8</td><td>56.3</td><td>69.7</td><td>42.4</td><td class="gs">1.65&nbsp;s</td></tr>
+              <tr class="ours"><td class="agent sub">+ target: ActiveMoMa</td><td class="gs ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="gs">54</td><td>13</td><td class="best">41</td><td class="gs">5.0</td><td class="best">5.2</td><td class="gs">100</td><td class="best">100</td><td>87.5</td><td>44.5</td><td class="best">45.6</td><td class="best">57.1</td><td class="best">72.4</td><td class="best">49.0</td><td class="gs">1.65&nbsp;s</td></tr>
+              <tr class="gain"><td class="agent sub2">gain over Qwen3-VL-8B</td><td class="gs"></td><td></td><td></td><td class="gs"></td><td></td><td></td><td class="gs"></td><td></td><td class="gs">+0.0</td><td>+5.0</td><td>+17.5</td><td>+34.0</td><td>+21.1</td><td>+51.2</td><td>+21.5</td><td>+35.5</td><td class="gs"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption"><b>From decision to score.</b> Verified: parts of the recovery labels taken from executed
+          outcomes (decision, parameterization, target); without verification they are the teacher’s top-ranked proposals.
+          Decision test: replan rate (%) at 94 unrecoverable and 46 recoverable test states, and the selectivity <i>J</i>, their
+          difference, in points. After failures, on the three hardest tasks (Hard: shoes, eggs, traps): failures (%) that the
+          agent never leaves (ran out) and calls per episode after failures not recovered (wasted). Scores: 20 unseen instances
+          per task, students’ two passes averaged; Avg.: six-task mean; time: median per call (base model in FP8). Retry limit:
+          no call on a target right after two failed calls on it. Verified retries only: the verified decision without replan
+          labels, as in methods that keep only verified fixes. Bold: best student. Green: gain over the base model.</p>
+      </div>
+
+      <figure class="figure">
+        <a href="static/images/fig_analysis.webp" target="_blank" rel="noopener"><img src="static/images/fig_analysis.webp"
+          width="2000" height="449" loading="lazy" alt="Four charts: replan rate by recoverability, outcomes after a failure, mousetrap placements that raise the score, and egg carries that end with the egg set down."></a>
+        <figcaption><b>Recovery decisions and their outcomes.</b> (a) Replan rate at unrecoverable and recoverable states of the
+          decision test; arrows: selectivity <i>J</i>. (b) After a failure on the three hardest tasks: the skill later works
+          (recovered), the agent turns to another target (left), or neither (ran out). (c) Mousetrap placements on which the
+          score rises. (d) Egg carries blocked at the tree that end with the egg set down.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="real-robot">
+    <div class="wrap">
+      <div class="prose">
+        <div class="head"><p class="eyebrow">Real robot</p><h2>Transfer to a real robot</h2></div>
+        <p>We deploy ActiveMoMa on an Astribot S1 with a wheeled base, two arms and a head camera. Its adapter, trained only in
+          simulation on another robot, runs on one RTX&nbsp;5090 with unchanged tool documentation and a short note on this
+          robot’s tools.</p>
+
+        <h3>Replan where no retry can succeed</h3>
+        <p>The task is to put the yellow cube and the purple cube, two 5&nbsp;cm foam cubes, onto a plate on a table
+          4.2&nbsp;m away, within 50 calls. One yellow cube stands in a corner beyond the arm’s reach and another on a counter
+          nearby, so the yellow cube in view admits no retry.</p>
+      </div>
+      <div class="compare sync">
+        <div class="clip-card">
+          <p class="clip-label">Base model <small>Qwen3-VL-8B</small></p>
+          <div class="clip"><video class="sync-v" muted playsinline preload="none" width="928" height="522" poster="static/images/poster_real_base.jpg"><source src="static/videos/real_base.mp4" type="video/mp4"></video><span class="speed">8×</span></div>
+          <p class="clip-note"><span class="mark bad" aria-hidden="true">✗</span>Calls <code>approach</code> on the corner cube
+            20 more times, until its 50 calls are spent.</p>
+        </div>
+        <div class="clip-card">
+          <p class="clip-label ours">ActiveMoMa</p>
+          <div class="clip"><video class="sync-v" muted playsinline preload="none" width="928" height="522" poster="static/images/poster_real_activemoma.jpg"><source src="static/videos/real_activemoma.mp4" type="video/mp4"></video><span class="speed">8×</span></div>
+          <p class="clip-note"><span class="mark good" aria-hidden="true">✓</span>Searches again after one failed approach,
+            fetches the cube from the counter and ends the task itself after 16 calls.</p>
+        </div>
+      </div>
+      <p class="note center">Same task, tools and prompts; both runs start at the model’s first call.</p>
+      <figure class="figure">
+        <a href="static/images/fig_real.webp" target="_blank" rel="noopener"><img src="static/images/fig_real.webp"
+          width="2000" height="545" loading="lazy" alt="Selected views of the two real-robot runs with each call, its time and the tool's report."></a>
+        <figcaption><b>Active recovery on the real robot.</b> Both models fail to reach the yellow cube in the corner (red ring);
+          only ActiveMoMa then fetches the other yellow cube (green ring). Views carry the call and its time in the run; quotes
+          are the tools’ reports.</figcaption>
+      </figure>
+
+      <div class="split">
+        <div class="prose-col">
+          <h3>Retry where a retry can succeed</h3>
+          <p>When a tool reports a placed cube beside the plate, a recoverable failure, ActiveMoMa picks the cube up and places
+            it again.</p>
+          <p class="quote">“yellow cube landed beside blue plate”</p>
+        </div>
+        <div class="clip-card">
+          <div class="clip"><video class="loop" muted loop playsinline preload="none" width="1280" height="720" poster="static/images/poster_real_retry.jpg"><source src="static/videos/real_retry.mp4" type="video/mp4"></video><span class="speed">8×</span></div>
+          <p class="clip-note">Two yellow cubes and a purple cube onto one plate.</p>
+        </div>
+      </div>
+
+      <div class="prose">
+        <h3>New objects and tasks</h3>
+        <p>With the same adapter and prompts, ActiveMoMa completes three further tasks and ends each itself. A decision takes
+          1.5&nbsp;s, so inference is only 6% to 9% of a run. GPT-6 at maximum reasoning effort, on the same robot and tools,
+          completes the last task with the same 26 calls, but at 18.9&nbsp;s per decision its run lasts 17.4&nbsp;min;
+          ActiveMoMa needs 10.4&nbsp;min.</p>
+      </div>
+      <div class="tasks">
+        <div class="clip-card">
+          <div class="clip"><video class="loop" muted loop playsinline preload="none" width="960" height="540" poster="static/images/poster_task_three_cubes.jpg"><source src="static/videos/task_three_cubes.mp4" type="video/mp4"></video><span class="speed">20×</span></div>
+          <p class="task-name">Two yellow cubes and a purple cube onto one plate</p>
+          <p class="task-meta">22 calls · 6.3&nbsp;min</p>
+        </div>
+        <div class="clip-card">
+          <div class="clip"><video class="loop" muted loop playsinline preload="none" width="960" height="540" poster="static/images/poster_task_fruits.jpg"><source src="static/videos/task_fruits.mp4" type="video/mp4"></video><span class="speed">20×</span></div>
+          <p class="task-name">A pear onto the pink plate, a banana onto the blue plate</p>
+          <p class="task-meta">13 calls · 5.4&nbsp;min</p>
+        </div>
+        <div class="clip-card">
+          <div class="clip"><video class="loop" muted loop playsinline preload="none" width="960" height="540" poster="static/images/poster_task_four_objects.jpg"><source src="static/videos/task_four_objects.mp4" type="video/mp4"></video><span class="speed">24×</span></div>
+          <p class="task-name">A pear and a yellow cube onto the pink plate, a banana and a purple cube onto the blue plate</p>
+          <p class="task-meta">26 calls · 10.4&nbsp;min <span class="vs">GPT-6, maximum effort: 17.4&nbsp;min</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="citation">
+    <div class="wrap">
+      <div class="head"><h2>BibTeX</h2></div>
+      <!-- TODO(bibtex): once the report is on arXiv, replace XXXX.XXXXX with its number (and check the year). -->
+      <div class="bib">
+        <button class="copy" type="button" data-copy="bibtex">Copy</button>
+        <pre id="bibtex">@article{qian2026activemoma,
+  title   = {ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation},
+  author  = {Qian, Lin and Huang, Yuehao and Li, Xinhai and Zhang, Xiaotao and Cui, Xuanrui and Yin, Hujun and Bai, Chenjia and Li, Xuelong},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="foot-mark"><span class="wm-a">Active</span>MoMa</p>
+    <p>Simulation views are rendered for display; the model’s inputs use simple shading. Real-robot videos are sped up as
+      marked. Fonts: Inter and JetBrains Mono (SIL Open Font License).</p>
+  </div>
+</footer>
+
+<script src="static/js/main.js" defer></script>
+</body>
+</html>
