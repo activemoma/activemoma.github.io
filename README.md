@@ -1,6 +1,7 @@
 # ActiveMoMa project page
 
-Static site: `index.html` with `static/` (CSS, JavaScript, images, videos, fonts). No build step and no dependencies.
+Static site: `index.html` with `static/` (CSS, JavaScript, images, videos, fonts). No build step. One library is vendored:
+Lenis 1.3.29 (MIT) for smooth scrolling (`static/js/lenis.min.js`, license in `static/js/LICENSE-lenis.txt`).
 
 Preview locally:
 
@@ -13,4 +14,5 @@ Publish with GitHub Pages: push this folder to a repository (for a page at `http
 `.nojekyll` tells GitHub Pages to serve the files as they are.
 
 Fonts: Inter and JetBrains Mono, subset to Latin, under the SIL Open Font License (`static/fonts/LICENSE-*.txt`).
-Icons: Feather (MIT) and the GitHub mark.
+Icons: Feather (MIT) and the GitHub mark. Logos: TeleAI and Gamma Robotics, as on the WNM-3D page; the ActiveMoMa
+mark is `static/images/logo.svg` (also the favicon).
