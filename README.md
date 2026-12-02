@@ -15,4 +15,4 @@ Publish with GitHub Pages: push this folder to a repository (for a page at `http
 
 Fonts: Inter and JetBrains Mono, subset to Latin, under the SIL Open Font License (`static/fonts/LICENSE-*.txt`).
 Icons: Feather (MIT) and the GitHub mark. Logos: TeleAI and Gamma Robotics, as on the WNM-3D page; the ActiveMoMa
-mark is `static/images/logo.webp` (also the favicon, `favicon-32.png`).
+mark is `static/images/logo.webp` (also the favicon: `favicon-32.png`, and `favicon.ico` at the root).
